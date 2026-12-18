@@ -1,0 +1,17 @@
+# Editor and OS files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Runtime and backup files
+*.log
+*.bak
+*.bak-*
+__pycache__/
+*.pyc
+
+# Local build output
+/build/
+/dist/

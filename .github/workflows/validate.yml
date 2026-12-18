@@ -1,0 +1,56 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: |
+          bash -n install.sh
+          bash -n uninstall.sh
+          shellcheck install.sh uninstall.sh
+
+      - name: Validate package metadata
+        run: |
+          jq empty org.nizar.prayertimes/metadata.json
+          test "$(jq -r '.KPackageStructure' org.nizar.prayertimes/metadata.json)" = "Plasma/Applet"
+          test "$(jq -r '.["X-Plasma-NotificationArea"]' org.nizar.prayertimes/metadata.json)" = "true"
+
+      - name: Validate required package files
+        run: |
+          test -f org.nizar.prayertimes/contents/config/config.qml
+          test -f org.nizar.prayertimes/contents/config/main.xml
+          test -f org.nizar.prayertimes/contents/ui/main.qml
+          test -f org.nizar.prayertimes/contents/ui/CompactRepresentation.qml
+          test -f org.nizar.prayertimes/contents/ui/FullRepresentation.qml
+          test -f org.nizar.prayertimes/contents/ui/configGeneral.qml
+          test -f org.nizar.prayertimes/contents/ui/prayerCalc.js
+
+      - name: Validate XML and SVG assets
+        run: |
+          xmllint --noout org.nizar.prayertimes/contents/config/main.xml
+          find org.nizar.prayertimes/contents/icons -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
+
+      - name: Test prayer calculations
+        run: node tests/prayer-calc.test.js
+
+      - name: Test installer and uninstaller
+        run: bash tests/test-install.sh
+
+      - name: Build and verify release archive
+        run: |
+          tar -czf org.nizar.prayertimes.tar.gz org.nizar.prayertimes
+          sha256sum org.nizar.prayertimes.tar.gz > SHA256SUMS
+          sha256sum --check SHA256SUMS

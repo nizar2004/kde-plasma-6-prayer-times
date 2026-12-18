@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": true,
+    "X-Plasma-NotificationAreaCategory": "ApplicationStatus",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nizar"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Offline Islamic prayer times and Qibla direction for the Plasma system tray.",
+        "EnabledByDefault": true,
+        "Icon": "/icons/logo.svg",
+        "Id": "org.nizar.prayertimes",
+        "License": "GPL-3.0-or-later",
+        "Name": "Prayer Times",
+        "Version": "1.0.0"
+    }
+}
