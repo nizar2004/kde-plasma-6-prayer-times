@@ -50,14 +50,35 @@ grep -q 'plugin=org.nizar.prayertimes' "${PLASMA_CONFIG}"
 grep -q 'extraItems=.*org.nizar.prayertimes' "${PLASMA_CONFIG}"
 test "$(grep -c 'plugin=org.nizar.prayertimes' "${PLASMA_CONFIG}")" -eq 1
 
+# Plasma stores a configured widget's data in nested sections. The next id is
+# deterministic in this fixture, so simulate opening and saving its settings.
+cat >> "${PLASMA_CONFIG}" <<'EOF'
+
+[Containments][1][Applets][2][Applets][6][Configuration][General]
+city=Nanchang
+EOF
+
 # A second installation must remain idempotent and must not add a duplicate.
 "${REPO_ROOT}/install.sh" > "${TEST_ROOT}/install-second.log" 2>&1
 test "$(grep -c 'plugin=org.nizar.prayertimes' "${PLASMA_CONFIG}")" -eq 1
 
+shopt -s nullglob
+PACKAGE_BACKUPS=("${INSTALLED}".backup.*)
+shopt -u nullglob
+test "${#PACKAGE_BACKUPS[@]}" -ge 1
+
 "${REPO_ROOT}/uninstall.sh" > "${TEST_ROOT}/uninstall.log" 2>&1
 test ! -e "${INSTALLED}"
+shopt -s nullglob
+PACKAGE_BACKUPS=("${INSTALLED}".backup.*)
+shopt -u nullglob
+test "${#PACKAGE_BACKUPS[@]}" -eq 0
 if grep -q 'org.nizar.prayertimes' "${PLASMA_CONFIG}"; then
     printf 'Uninstaller left the Plasma registration behind.\n' >&2
+    exit 1
+fi
+if grep -q 'city=Nanchang' "${PLASMA_CONFIG}"; then
+    printf 'Uninstaller left nested widget configuration behind.\n' >&2
     exit 1
 fi
 

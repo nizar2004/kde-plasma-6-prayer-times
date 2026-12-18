@@ -149,16 +149,35 @@ def remove_plugin_from_lists(section, lines):
 
 sections = parse_sections(content)
 remove_ranges = []
-for section in sections:
-    if value_for(section, content, "plugin") == plugin_id:
-        end = section["body_end"]
-        if end < len(content) and not content[end].strip():
-            end += 1
-        remove_ranges.append((section["start"], end))
+for index, section in enumerate(sections):
+    if value_for(section, content, "plugin") != plugin_id:
+        continue
+
+    # A configured widget also has nested [Configuration] sections. Remove the
+    # complete Plasma subtree, not only its top-level applet header.
+    parent_tokens = tuple(section["tokens"])
+    descendants = []
+    for candidate in sections[index + 1:]:
+        candidate_tokens = tuple(candidate["tokens"])
+        if len(candidate_tokens) > len(parent_tokens) and candidate_tokens[:len(parent_tokens)] == parent_tokens:
+            descendants.append(candidate)
+        else:
+            break
+
+    end = descendants[-1]["body_end"] if descendants else section["body_end"]
+    if end < len(content) and not content[end].strip():
+        end += 1
+    remove_ranges.append((section["start"], end))
 
 if remove_ranges:
-    remove_ranges.sort(reverse=True)
-    for start, end in remove_ranges:
+    # Merge overlapping ranges before deleting in reverse document order.
+    merged_ranges = []
+    for start, end in sorted(remove_ranges):
+        if merged_ranges and start <= merged_ranges[-1][1]:
+            merged_ranges[-1] = (merged_ranges[-1][0], max(merged_ranges[-1][1], end))
+        else:
+            merged_ranges.append((start, end))
+    for start, end in reversed(merged_ranges):
         del content[start:end]
 
 sections = parse_sections(content)
@@ -184,6 +203,17 @@ if [[ -d "${INSTALL_DIR}" ]]; then
     success "Plasmoid files removed"
 else
     warn "The plasmoid package was not installed at ${INSTALL_DIR}"
+fi
+
+# Updates are backed up beside the active package. They are not needed after a
+# complete uninstall and would otherwise be discovered as additional widgets.
+shopt -s nullglob
+PACKAGE_BACKUPS=("${INSTALL_DIR}".backup.*)
+shopt -u nullglob
+if ((${#PACKAGE_BACKUPS[@]})); then
+    info "Removing ${#PACKAGE_BACKUPS[@]} installer backup(s)"
+    rm -rf -- "${PACKAGE_BACKUPS[@]}"
+    success "Installer backups removed"
 fi
 
 info "Removing the System Tray entry"

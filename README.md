@@ -90,7 +90,7 @@ curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times
 
 The installer:
 
-1. Downloads the signed release archive over HTTPS.
+1. Downloads the release archive over HTTPS.
 2. Verifies its SHA-256 checksum.
 3. Installs the plasmoid into `~/.local/share/plasma/plasmoids/`.
 4. Adds it to the Plasma System Tray layout.
@@ -122,7 +122,7 @@ Remove the widget completely with one command:
 curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/uninstall.sh | bash
 ```
 
-This removes the package, its System Tray entry, and its saved settings. A backup of the Plasma layout is kept automatically.
+This removes the package, installer-created update backups, its System Tray entry, and its saved settings. A backup of the Plasma layout is kept automatically.
 
 To keep your personal settings, use:
 
