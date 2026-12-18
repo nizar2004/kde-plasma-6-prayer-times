@@ -234,7 +234,11 @@ sections = parse_sections(content)
 tray_bases = []
 for section in sections:
     tokens = section["tokens"]
-    if len(tokens) == 5 and tokens[0] == "Containments" and tokens[2] == "Applets" and tokens[4] == "General":
+    if len(tokens) == 4 and tokens[0] == "Containments" and tokens[2] == "Applets":
+        if section_value(section, content, "plugin") == "org.kde.plasma.systemtray":
+            tray_bases.append(tuple(tokens))
+    elif len(tokens) == 5 and tokens[0] == "Containments" and tokens[2] == "Applets" and tokens[4] == "General":
+        # Older/custom layouts may store the plugin in the General subsection.
         if section_value(section, content, "plugin") == "org.kde.plasma.systemtray":
             tray_bases.append(tuple(tokens[:4]))
 

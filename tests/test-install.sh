@@ -15,11 +15,14 @@ tar -czf "${TEST_ROOT}/release/org.nizar.prayertimes.tar.gz" \
 )
 
 cat > "${TEST_ROOT}/home/.config/plasma-org.kde.plasma.desktop-appletsrc" <<'EOF'
+[Containments][1][Applets][2]
+immutability=1
+plugin=org.kde.plasma.systemtray
+
 [Containments][1][Applets][2][General]
 extraItems=org.kde.plasma.volume,org.kde.plasma.battery
 hiddenItems=org.example.hidden
 knownItems=org.kde.plasma.volume,org.kde.plasma.battery
-plugin=org.kde.plasma.systemtray
 
 [Containments][1][Applets][2][Applets][5]
 immutability=1
