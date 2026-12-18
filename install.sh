@@ -252,10 +252,10 @@ for base in tray_bases:
     numeric_ids = []
     for section in sections:
         tokens = section["tokens"]
-        if len(tokens) == 6 and tokens[:5] == item_tokens:
+        if len(tokens) == 6 and tuple(tokens[:5]) == item_tokens:
             numeric = re.fullmatch(r"\d+", tokens[5])
             if numeric:
-                numeric_ids.append(int(numeric))
+                numeric_ids.append(int(numeric.group(0)))
             if section_value(section, content, "plugin") == plugin_id:
                 existing.append(section)
     if existing:

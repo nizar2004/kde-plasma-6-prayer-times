@@ -50,6 +50,10 @@ grep -q 'plugin=org.nizar.prayertimes' "${PLASMA_CONFIG}"
 grep -q 'extraItems=.*org.nizar.prayertimes' "${PLASMA_CONFIG}"
 test "$(grep -c 'plugin=org.nizar.prayertimes' "${PLASMA_CONFIG}")" -eq 1
 
+# A second installation must remain idempotent and must not add a duplicate.
+"${REPO_ROOT}/install.sh" > "${TEST_ROOT}/install-second.log" 2>&1
+test "$(grep -c 'plugin=org.nizar.prayertimes' "${PLASMA_CONFIG}")" -eq 1
+
 "${REPO_ROOT}/uninstall.sh" > "${TEST_ROOT}/uninstall.log" 2>&1
 test ! -e "${INSTALLED}"
 if grep -q 'org.nizar.prayertimes' "${PLASMA_CONFIG}"; then
