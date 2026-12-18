@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the Prayer Times plasmoid for KDE Plasma 6.
 # Intended to be safe to run directly from a pipe:
-#   curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/install.sh | bash
 
 set -Eeuo pipefail
 
@@ -308,5 +308,5 @@ To change the city, calculation method, offsets, or alerts, use the widget's
 configuration dialog.
 
 Uninstall whenever you want:
-  curl -fsSL https://raw.githubusercontent.com/${REPO}/main/uninstall.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/${REPO}/${VERSION}/uninstall.sh | bash
 EOF
