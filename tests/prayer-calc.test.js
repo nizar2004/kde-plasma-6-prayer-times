@@ -5,7 +5,11 @@ const vm = require("node:vm");
 
 const enginePath = path.join(__dirname, "..", "org.nizar.prayertimes", "contents", "ui", "prayerCalc.js");
 let source = fs.readFileSync(enginePath, "utf8").replace(/\.pragma\s+library/, "");
-const context = {};
+const context = {
+    // Share the host Date realm so the fixed test date is actually used by
+    // the calculation engine instead of falling back to `new Date()`.
+    Date
+};
 vm.createContext(context);
 vm.runInContext(source, context);
 

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
 import "prayerCalc.js" as PrayerCalc
 
@@ -56,6 +57,14 @@ PlasmoidItem {
 
     readonly property string cityName: plasmoid.configuration.cityName || "Nanchang"
     readonly property bool alertsEnabled: Boolean(plasmoid.configuration.alertsEnabled)
+    readonly property var duaCategories: ["dhikr", "protection", "gratitude", "guidance", "knowledge", "parents", "forgiveness", "distress"]
+    property var duaCache: ({})
+    property bool duaRequestActive: false
+    readonly property int duaPopupDurationSec: Math.min(30, Math.max(2, Number(plasmoid.configuration.duaPopupDurationSec) || 5))
+    readonly property int duaPopupDurationMs: root.duaPopupDurationSec * 1000
+    readonly property bool autoDuaEnabled: Boolean(plasmoid.configuration.autoDuaEnabled)
+    readonly property int duaIntervalMinutes: Math.min(1440, Math.max(15, Number(plasmoid.configuration.duaIntervalMinutes) || 60))
+    readonly property int duaIntervalMs: root.duaIntervalMinutes * 60 * 1000
     readonly property string dateLabel: prayerData.dateLabel || ""
     readonly property bool localeUses24Hour: {
         const pattern = Qt.locale().timeFormat();
@@ -127,6 +136,15 @@ PlasmoidItem {
     }
 
     toolTipMainText: root.nextPrayerTooltip
+
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Show Random Dua")
+            icon.name: "format-text-blockquote-symbolic"
+            shortcut: "Ctrl+Alt+D"
+            onTriggered: root.showRandomDua()
+        }
+    ]
 
     compactRepresentation: CompactRepresentation {
         plasmoidItem: root
@@ -303,10 +321,73 @@ PlasmoidItem {
         return `'${String(str).replace(/'/g, "'\\''")}'`;
     }
 
-    function sendDesktopNotification(title, body, critical) {
+    function sendDesktopNotification(title, body, critical, timeoutMs = 0) {
         const urgency = critical ? "critical" : "normal";
-        const cmd = `notify-send -u ${shellEscape(urgency)} -a ${shellEscape(i18n("Prayer Times"))} ${shellEscape(title)} ${shellEscape(body)}`;
+        const timeout = Number(timeoutMs) > 0 ? ` -t ${Number(timeoutMs)}` : "";
+        const cmd = `notify-send -u ${shellEscape(urgency)} -a ${shellEscape(i18n("Prayer Times"))}${timeout} ${shellEscape(title)} ${shellEscape(body)}`;
         notifySource.connectSource(cmd);
+    }
+
+    function displayRandomDua(category) {
+        const duas = root.duaCache[category];
+        if (!Array.isArray(duas) || duas.length === 0) {
+            return;
+        }
+
+        const dua = duas[Math.floor(Math.random() * duas.length)];
+        if (!dua || typeof dua.arabic !== "string" || dua.arabic.trim() === "") {
+            return;
+        }
+
+        // The notification body intentionally contains only the Arabic text.
+        sendDesktopNotification(i18n("Random Dua"), dua.arabic, false, root.duaPopupDurationMs);
+    }
+
+    function showRandomDua() {
+        if (root.duaRequestActive) {
+            return;
+        }
+
+        const category = root.duaCategories[Math.floor(Math.random() * root.duaCategories.length)];
+        if (Array.isArray(root.duaCache[category]) && root.duaCache[category].length > 0) {
+            displayRandomDua(category);
+            return;
+        }
+
+        root.duaRequestActive = true;
+        const request = new XMLHttpRequest();
+        request.open("GET", `https://ummahapi.com/api/duas/category/${category}`, true);
+        request.setRequestHeader("Accept", "application/json");
+        request.onreadystatechange = function () {
+            if (request.readyState !== 4) {
+                return;
+            }
+
+            root.duaRequestActive = false;
+
+            if (request.status !== 200) {
+                sendDesktopNotification(i18n("Random Dua"), i18n("Could not fetch a dua."), false, root.duaPopupDurationMs);
+                return;
+            }
+
+            let payload = null;
+            try {
+                payload = JSON.parse(request.responseText);
+            } catch (error) {
+                sendDesktopNotification(i18n("Random Dua"), i18n("Could not fetch a dua."), false, root.duaPopupDurationMs);
+                return;
+            }
+
+            const duas = payload && payload.data && payload.data.duas;
+            if (!Array.isArray(duas) || duas.length === 0) {
+                sendDesktopNotification(i18n("Random Dua"), i18n("Could not fetch a dua."), false, root.duaPopupDurationMs);
+                return;
+            }
+
+            root.duaCache[category] = duas;
+            displayRandomDua(category);
+        };
+        request.send();
     }
 
     function checkNotifications() {
@@ -415,6 +496,15 @@ PlasmoidItem {
         onTriggered: root.recalculatePrayerTimes(false)
     }
 
+    Timer {
+        id: autoDuaTimer
+        interval: root.duaIntervalMs
+        repeat: true
+        running: root.autoDuaEnabled
+        triggeredOnStart: false
+        onTriggered: root.showRandomDua()
+    }
+
     Connections {
         target: plasmoid.configuration
         function onCityNameChanged() {
@@ -467,6 +557,16 @@ PlasmoidItem {
         }
         function onBypassDndChanged() {
             root.checkNotifications();
+        }
+        function onAutoDuaEnabledChanged() {
+            if (root.autoDuaEnabled) {
+                autoDuaTimer.restart();
+            }
+        }
+        function onDuaIntervalMinutesChanged() {
+            if (root.autoDuaEnabled) {
+                autoDuaTimer.restart();
+            }
         }
     }
 

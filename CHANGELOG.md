@@ -2,6 +2,17 @@
 
 All notable changes to Prayer Times are documented in this file.
 
+## [1.1.0] - 2026-12-20
+
+### Added
+
+- Random Arabic dua notifications from UmmahAPI.
+- Eight dua categories: dhikr, protection, gratitude, guidance, knowledge, parents, forgiveness, and distress.
+- In-memory caching of fetched dua categories to avoid repeated API requests.
+- Configurable dua popup duration (2–30 seconds, default 5 seconds).
+- Automatic dua notifications with a configurable 15–1440 minute interval.
+- Random dua action in the widget context menu and popup, with a global Ctrl+Alt+D shortcut.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
@@ -18,4 +29,5 @@ All notable changes to Prayer Times are documented in this file.
 - Curl-friendly checksum-verified installation and complete uninstallation scripts.
 - Automated GitHub Actions package validation.
 
+[1.1.0]: https://github.com/nizar2004/kde-plasma-6-prayer-times/releases/tag/v1.1.0
 [1.0.0]: https://github.com/nizar2004/kde-plasma-6-prayer-times/releases/tag/v1.0.0

@@ -358,6 +358,36 @@ Item {
             }
 
             QQC2.Button {
+                id: duaButton
+
+                Layout.preferredWidth: 118
+                Layout.minimumWidth: 118
+                Layout.preferredHeight: 26
+                padding: 5
+                hoverEnabled: true
+                text: i18n("Random Dua")
+                onClicked: plasmoidItem.showRandomDua()
+
+                contentItem: PlasmaComponents.Label {
+                    text: duaButton.text
+                    color: root.primaryTextColor
+                    font.pixelSize: 11
+                    horizontalAlignment: Text.AlignHCenter
+                }
+
+                background: Rectangle {
+                    radius: 7
+                    color: root.buttonBackgroundColor
+                    border.width: 1
+                    border.color: duaButton.hovered ? root.buttonHoverBorderColor : root.buttonBorderColor
+                }
+
+                PlasmaComponents.ToolTip {
+                    text: i18n("Show a random Arabic dua")
+                }
+            }
+
+            QQC2.Button {
                 id: alertsButton
 
                 Layout.preferredWidth: 106

@@ -55,6 +55,14 @@ Elegant Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha times—calculated entirely
 |:---:|:---:|:---:|
 | MWL, Umm al-Qura, ISNA, Egyptian, and Karachi. | Optional pre-prayer and prayer-time notifications with optional DND bypass. | English prayer names with elegant Arabic labels. |
 
+| 🤲 Random duas | ⏱️ Configurable popup | ⌨️ Quick action |
+|:---:|:---:|:---:|
+| A random Arabic dua from eight UmmahAPI categories. | Dua popup stays visible for a configurable 2–30 seconds. | Trigger it from the popup, context menu, or **Ctrl+Alt+D**. |
+
+| 🔁 Automatic duas | ⏳ Flexible interval | 💾 Cached requests |
+|:---:|:---:|:---:|
+| Show a dua automatically on a repeating timer. | Choose any 15–1440 minute interval (15/30/60/120 are one click away). | Fetched categories are cached in memory to avoid repeated API calls. |
+
 </div>
 
 ### More features
@@ -69,6 +77,9 @@ Elegant Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha times—calculated entirely
 - Passed, active, and upcoming prayer states.
 - Configurable city, coordinates, and UTC offset.
 - Optional notifications with normal or critical urgency.
+- Random Arabic dua notifications from eight UmmahAPI categories.
+- Automatic dua notifications with a configurable repeating interval.
+- Configurable dua popup duration and in-memory dua caching.
 - Lightweight pure-QML/JavaScript implementation.
 
 ## Requirements
@@ -85,7 +96,7 @@ Developed and tested on **Arch Linux**.
 Copy and run the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash
 ```
 
 The installer:
@@ -103,13 +114,13 @@ If the icon is hidden, open the **System Tray overflow menu** (`^`) and select *
 
 ```bash
 # Install a specific release
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/install.sh | bash -s -- --version v1.0.0
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash -s -- --version v1.1.0
 
 # Install files without changing the Plasma layout
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/install.sh | bash -s -- --no-register
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash -s -- --no-register
 
 # Do not restart Plasma
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/install.sh | bash -s -- --no-restart
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash -s -- --no-restart
 ```
 
 </details>
@@ -119,7 +130,7 @@ curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times
 Remove the widget completely with one command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/uninstall.sh | bash
 ```
 
 This removes the package, installer-created update backups, its System Tray entry, and its saved settings. A backup of the Plasma layout is kept automatically.
@@ -127,7 +138,7 @@ This removes the package, installer-created update backups, its System Tray entr
 To keep your personal settings, use:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/uninstall.sh | bash -s -- --keep-config
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/uninstall.sh | bash -s -- --keep-config
 ```
 
 ## Manual installation
@@ -159,6 +170,8 @@ Open the widget's configuration dialog from the popup or **System Settings → D
 | **Asr method** | Standard/Shafi'i or Hanafi |
 | **Prayer offsets** | Individual −30 to +30 minute adjustments |
 | **Alerts** | Enable/mute, advance lead time, prayer-time alert, DND bypass |
+| **Dua popup duration** | 2–30 seconds (default: 5 seconds) |
+| **Automatic duas** | Enable/disable and repeat every 15–1440 minutes (default: 60 minutes) |
 
 ### Supported calculation methods
 
@@ -172,9 +185,9 @@ Open the widget's configuration dialog from the popup or **System Settings → D
 
 ## Privacy
 
-Prayer Times does not send location, prayer times, or usage data anywhere. All calculations are performed locally by `prayerCalc.js`; the project has no analytics, telemetry, external prayer-time API, account system, or advertising.
+Prayer Times does not send location, prayer times, or usage data anywhere. All calculations are performed locally by `prayerCalc.js`; the project has no analytics, telemetry, account system, or advertising.
 
-Only the installer contacts GitHub to download the verified release package.
+The optional dua feature fetches public dua text from [UmmahAPI](https://ummahapi.com/api/duas/category/dhikr). It sends no personal data, and fetched categories are cached in memory. Only the installer contacts GitHub to download the verified release package.
 
 ## Troubleshooting
 

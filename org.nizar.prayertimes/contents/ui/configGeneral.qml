@@ -24,6 +24,9 @@ KCM.SimpleKCM {
     property alias cfg_preAlertMinutes: preAlertMinutesSpin.value
     property alias cfg_alertAtPrayerTime: alertAtPrayerTimeCheck.checked
     property alias cfg_bypassDnd: bypassDndCheck.checked
+    property alias cfg_duaPopupDurationSec: duaPopupDurationSpin.value
+    property alias cfg_autoDuaEnabled: autoDuaCheck.checked
+    property alias cfg_duaIntervalMinutes: duaIntervalSpin.value
 
     Kirigami.FormLayout {
         Layout.fillWidth: true
@@ -241,6 +244,43 @@ KCM.SimpleKCM {
             id: bypassDndCheck
             Kirigami.FormData.label: i18n("Do Not Disturb:")
             text: i18n("Notify even in Do Not Disturb / Silent Mode")
+        }
+
+        QQC2.CheckBox {
+            id: autoDuaCheck
+            Kirigami.FormData.label: i18n("Automatic duas:")
+            text: i18n("Show a random dua automatically")
+        }
+
+        QQC2.SpinBox {
+            id: duaIntervalSpin
+            Kirigami.FormData.label: i18n("Dua interval (minutes):")
+            Layout.fillWidth: true
+            from: 15
+            to: 1440
+            stepSize: 15
+            value: 60
+        }
+
+        QQC2.SpinBox {
+            id: duaPopupDurationSpin
+            Kirigami.FormData.label: i18n("Dua Popup Duration (seconds):")
+            Layout.fillWidth: true
+            from: 2
+            to: 30
+            stepSize: 1
+            value: 5
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.leftMargin: Kirigami.Units.largeSpacing
+            Layout.bottomMargin: Kirigami.Units.smallSpacing
+            wrapMode: Text.WordWrap
+            text: i18n("Automatic duas use an in-memory cache and Arabic-only notification bodies.")
+            color: Kirigami.Theme.textColor
+            opacity: 0.75
+            font.pixelSize: Kirigami.Theme.smallFont.pixelSize
         }
 
         QQC2.Label {

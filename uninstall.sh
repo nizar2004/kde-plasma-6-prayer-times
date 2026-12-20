@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Uninstall the Prayer Times plasmoid from KDE Plasma 6.
 # Intended to be safe to run directly from a pipe:
-#   curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.0.0/uninstall.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/uninstall.sh | bash
 
 set -Eeuo pipefail
 
