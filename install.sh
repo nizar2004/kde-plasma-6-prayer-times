@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Install the Prayer Times plasmoid for KDE Plasma 6.
 # Intended to be safe to run directly from a pipe:
-#   curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/install.sh | bash
 
 set -Eeuo pipefail
 
 PLASMOID_ID="org.nizar.prayertimes"
 REPO="${PRAYERTIMES_REPO:-nizar2004/kde-plasma-6-prayer-times}"
-VERSION="${PRAYERTIMES_VERSION:-v1.1.0}"
+VERSION="${PRAYERTIMES_VERSION:-v1.1.1}"
 RESTART_PLASMA="${PRAYERTIMES_RESTART:-1}"
 REGISTER_TRAY="${PRAYERTIMES_REGISTER:-1}"
 DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
@@ -24,7 +24,7 @@ Usage:
   install.sh [options]
 
 Options:
-  --version VERSION   Release tag to install (default: v1.1.0)
+  --version VERSION   Release tag to install (default: v1.1.1)
   --repo OWNER/NAME   GitHub repository (default: nizar2004/kde-plasma-6-prayer-times)
   --no-register       Install files without adding the widget to the System Tray
   --no-restart        Do not restart Plasma after installation

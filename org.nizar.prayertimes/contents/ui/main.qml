@@ -63,7 +63,7 @@ PlasmoidItem {
     readonly property int duaPopupDurationSec: Math.min(30, Math.max(2, Number(plasmoid.configuration.duaPopupDurationSec) || 5))
     readonly property int duaPopupDurationMs: root.duaPopupDurationSec * 1000
     readonly property bool autoDuaEnabled: Boolean(plasmoid.configuration.autoDuaEnabled)
-    readonly property int duaIntervalMinutes: Math.min(1440, Math.max(15, Number(plasmoid.configuration.duaIntervalMinutes) || 60))
+    readonly property int duaIntervalMinutes: Math.min(1440, Math.max(1, Number(plasmoid.configuration.duaIntervalMinutes) || 60))
     readonly property int duaIntervalMs: root.duaIntervalMinutes * 60 * 1000
     readonly property string dateLabel: prayerData.dateLabel || ""
     readonly property bool localeUses24Hour: {
@@ -498,7 +498,7 @@ PlasmoidItem {
 
     Timer {
         id: autoDuaTimer
-        interval: root.duaIntervalMs
+        interval: plasmoid.configuration.duaIntervalMinutes * 60 * 1000
         repeat: true
         running: root.autoDuaEnabled
         triggeredOnStart: false

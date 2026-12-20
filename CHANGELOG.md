@@ -2,6 +2,12 @@
 
 All notable changes to Prayer Times are documented in this file.
 
+## [1.1.1] - 2026-12-20
+
+### Changed
+
+- Replaced the fixed dua-interval presets with a fully editable 1–1440 minute SpinBox.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added
@@ -30,4 +36,5 @@ All notable changes to Prayer Times are documented in this file.
 - Automated GitHub Actions package validation.
 
 [1.1.0]: https://github.com/nizar2004/kde-plasma-6-prayer-times/releases/tag/v1.1.0
+[1.1.1]: https://github.com/nizar2004/kde-plasma-6-prayer-times/releases/tag/v1.1.1
 [1.0.0]: https://github.com/nizar2004/kde-plasma-6-prayer-times/releases/tag/v1.0.0

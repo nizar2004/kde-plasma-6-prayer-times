@@ -96,7 +96,7 @@ Developed and tested on **Arch Linux**.
 Copy and run the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/install.sh | bash
 ```
 
 The installer:
@@ -114,13 +114,13 @@ If the icon is hidden, open the **System Tray overflow menu** (`^`) and select *
 
 ```bash
 # Install a specific release
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash -s -- --version v1.1.0
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/install.sh | bash -s -- --version v1.1.1
 
 # Install files without changing the Plasma layout
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash -s -- --no-register
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/install.sh | bash -s -- --no-register
 
 # Do not restart Plasma
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/install.sh | bash -s -- --no-restart
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/install.sh | bash -s -- --no-restart
 ```
 
 </details>
@@ -130,7 +130,7 @@ curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times
 Remove the widget completely with one command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/uninstall.sh | bash
 ```
 
 This removes the package, installer-created update backups, its System Tray entry, and its saved settings. A backup of the Plasma layout is kept automatically.
@@ -138,7 +138,7 @@ This removes the package, installer-created update backups, its System Tray entr
 To keep your personal settings, use:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.0/uninstall.sh | bash -s -- --keep-config
+curl -fsSL https://raw.githubusercontent.com/nizar2004/kde-plasma-6-prayer-times/v1.1.1/uninstall.sh | bash -s -- --keep-config
 ```
 
 ## Manual installation

@@ -256,9 +256,11 @@ KCM.SimpleKCM {
             id: duaIntervalSpin
             Kirigami.FormData.label: i18n("Dua interval (minutes):")
             Layout.fillWidth: true
-            from: 15
+            from: 1
             to: 1440
-            stepSize: 15
+            stepSize: 1
+            editable: true
+            enabled: autoDuaCheck.checked
             value: 60
         }
 
